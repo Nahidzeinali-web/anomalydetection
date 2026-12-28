@@ -13,6 +13,31 @@ This project learns from **healthy cycles only**, then detects faults and names 
 
 Charts are already saved inside the notebooks.
 
+## How it works
+
+![Workflow: learn healthy movement, compare a new cycle, raise the alarm, see that the biggest error points to the wrong joint, compare each joint with physics, name the joint](pipeline/results/fig_workflow.png)
+
+In short: a robot arm is like your own arm. If someone hangs a bag on your wrist, you feel it most in your shoulder. The robot has the same problem: in this example, the weight at joint 5 shows up most at joint 2. So the method does not ask "where is the biggest error?" but "a fault at which joint would cause exactly these errors?"
+
+The picture shows an easy case. Small weights and weights near the base are harder, as the results below show.
+
+### The whole project on one map
+
+```mermaid
+flowchart TD
+    A["Robot recordings<br/>2,122 cycles"] --> B["948 healthy cycles<br/>used for learning"]
+    A --> C["1,174 other cycles<br/>never used for training"]
+    B --> D["Network learns<br/>the normal torque"]
+    D --> E["Error =<br/>measured minus predicted"]
+    C --> E
+    E --> F["Alarm:<br/>is something wrong?"]
+    E --> G["Physics:<br/>which joint explains it?"]
+    F --> H["Test 1: does it<br/>catch the faults?"]
+    G --> I["Test 2: is the joint right?<br/>84%, simple rule 57%"]
+    I --> J["Compared with<br/>other methods"]
+    I --> K["Repeated on two other robots:<br/>works for fixed movements,<br/>unreliable for changing ones"]
+```
+
 ## Results: naming the right joint
 
 | Fault | Blame the biggest error | Physics-based method |
