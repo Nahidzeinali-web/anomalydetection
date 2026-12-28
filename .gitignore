@@ -1,0 +1,7 @@
+# The dataset is about 1.1 GB, too large for GitHub
+*.parquet
+
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
