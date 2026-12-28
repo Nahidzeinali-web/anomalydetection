@@ -18,6 +18,7 @@ Two changes were made after seeing the first UR5 results:
   * A fairness check. In UR5 tasks T1 to T3 the faulty recordings use another arm posture than the healthy ones, so a high
     score there may only mean "different movement". Such recordings are marked fair = False.
 """
+import io
 import sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -54,6 +55,15 @@ def ur5(task):
 
 
 def mitsubishi(operation):
+    """The recordings of one operation; reading the text files is slow, so the result is kept in the cache."""
+    file = CACHE / f"mitsubishi_{operation}.npz"
+    if not file.exists():
+        signals, row_cycle, cycles, rate = read_mitsubishi(operation); np.savez(file, row_cycle=row_cycle, rate=rate, cycles=cycles.to_csv(index=False), **signals)
+    with np.load(file) as z:
+        return {k: z[k] for k in ("q", "v", "a", "torque")}, z["row_cycle"], pd.read_csv(io.StringIO(str(z["cycles"])), keep_default_na=False, dtype={"recording": str}), float(z["rate"])
+
+
+def read_mitsubishi(operation):
     """The authors' split: cycles 1-20 training, 21-70 healthy, last 50 faulty. Motion filtered as in their script."""
     dt = 0.003555; b, a_ = butter(3, 20 * 2 * dt); parts, rows, row_cycle = {k: [] for k in ("q", "v", "a", "torque")}, [], []
     files = sorted((FOLDER / "mitsubishi").glob(operation + "_*.csv")); order = [int(f.name.split("_")[1]) for f in files]
@@ -69,13 +79,16 @@ def mitsubishi(operation):
     return {k: np.concatenate(x).astype("float32") for k, x in parts.items()}, np.concatenate(row_cycle), pd.DataFrame(rows), 1 / dt / 3
 
 
-def score(robot, name, seed=0):
+def score(robot, name, seed=0, folds=None):
+    """Tests one recording. folds: torque predictions of the 5 networks, if they were made elsewhere (changing_movement.py)."""
     signals, row_cycle, cycles, rate = {"UR5": ur5, "Mitsubishi": mitsubishi}[robot](name); signals["motor"] = signals["torque"]
     used = np.random.default_rng(1000 + seed).permutation(np.flatnonzero(cycles["train"])); part = np.arange(len(used)) % FOLDS
     x = np.concatenate([signals[k] for k in "qva"], 1); lags = [round(lag * rate / 100) for lag in LAGS]
     file = CACHE / f"other_{robot}_{name}_seed{seed}.npy"
-    folds = np.load(file) if file.exists() else [fit_network(x, signals["torque"], row_cycle, np.isin(row_cycle, used[part != f]), 100 * seed + f, lags)[0] for f in range(FOLDS)]
-    np.save(file, np.array(folds)); pred = np.mean(folds, 0)
+    saved = folds is None
+    if saved: folds = np.load(file) if file.exists() else [fit_network(x, signals["torque"], row_cycle, np.isin(row_cycle, used[part != f]), 100 * seed + f, lags)[0] for f in range(FOLDS)]
+    if saved: np.save(file, np.array(folds))
+    pred = np.mean(folds, 0)
     for f in range(FOLDS):
         r = np.isin(row_cycle, used[part == f]); pred[r] = folds[f][r]
     known = dict(lengths=UR5_LENGTHS, sign=np.ones(6), gain=UR5_GAIN, masses=MASSES + (1.6, 3.2)) if robot == "UR5" else dict(lengths=None, sign=np.ones(6), gain=np.ones(6))
@@ -96,9 +109,9 @@ def job(args):
     t.to_csv(RESULTS / f"other_{robot}_{name}_seed{seed}.csv", index=False)
 
 
-def tables():
+def tables(files="other_*_seed*.csv"):
     """One row per recording: detection (AUROC), and how often each rule names the true joint."""
-    t = pd.concat([pd.read_csv(f, dtype={"name": str, "recording": str}, keep_default_na=False) for f in sorted(RESULTS.glob("other_*_seed*.csv"))], ignore_index=True)
+    t = pd.concat([pd.read_csv(f, dtype={"name": str, "recording": str}, keep_default_na=False) for f in sorted(RESULTS.glob(files))], ignore_index=True)
     rows = []
     for (robot, name), g in t.groupby(["robot", "name"]):
         ok = g[g["healthy"]]
@@ -112,9 +125,9 @@ def tables():
     return t, pd.DataFrame(rows)
 
 
-def overview():
+def overview(files="other_*_seed*.csv"):
     """Fair tests only, every recording counting equally. In %."""
-    r = tables()[1]; r = r[r["fair"]].copy(); varying = r["task"].isin(["3000", "3100"])
+    r = tables(files)[1]; r = r[r["fair"]].copy(); varying = r["task"].isin(["3000", "3100"])
     r["test"] = np.where(r["robot"] == "UR5", "UR5: " + r["fault"].str.lower(), np.where(varying, "Mitsubishi: joint wear, changing movement", "Mitsubishi: joint wear, fixed movement"))
     g = r.groupby("test"); out = g[["largest_error", "physics", "largest_error_healthy", "physics_healthy", "auroc", "cycles"]].mean()
     out["cycles"] = g["cycles"].sum(); out["recordings"] = g.size(); out["true_joint"] = g["true_joint"].first(); return out

@@ -85,7 +85,7 @@ def summarise(signals, row_cycle, n, pred, used, wanted, lengths, sign=SIGN, gai
     full = signals["torque"].astype(float) - full_pred; rows = np.bincount(row_cycle); start = np.r_[0, np.cumsum(rows)[:-1]]
     jump = np.diff(full, axis=0, prepend=full[:1]); jump[start] = 0
     ripple = np.log(np.sqrt(np.add.reduceat(jump ** 2, start) / rows[:, None]))
-    return dict(E=E, weight=weight, friction=friction, motor=motor, mae=mae, used=used, gain=gain, ripple=ripple, lengths=lengths, masses=masses,
+    return dict(sizes=size, E=E, weight=weight, friction=friction, motor=motor, mae=mae, used=used, gain=gain, ripple=ripple, lengths=lengths, masses=masses,
                 motor_part=[np.arange(at[M + k], at[M + 1 + k]) for k in range(6)])
 
 

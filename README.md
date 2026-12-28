@@ -28,6 +28,21 @@ Guessing gives about 17%. The scores cover all 389 faulty cycles with a known jo
 
 The method was designed on this dataset. See the notebook for confidence intervals and limits.
 
+### Against other methods
+
+All learned from the same 948 healthy cycles. MVT-Flow is the published detector, trained here with its authors' code.
+
+| Method | Correct joint |
+|---|---|
+| **Physics-based method** | **84%** |
+| PCA | 61% |
+| Network, biggest error | 57% |
+| Controller's own torque model | 53% |
+| Distance to the average healthy cycle | 46% |
+| MVT-Flow, asked for a joint | 45% |
+
+MVT-Flow is the better *detector* (93.8% AUROC against 92.1%). Using it as the alarm and our method for the joint looks promising: 8% false alarms, and the right joint after 93% of the alarms on faults with a known joint. We tried that after seeing the other results, so it needs a fresh test.
+
 ## Does it work on other robots?
 
 | Test | Blame the biggest error | Physics-based method |
@@ -37,7 +52,7 @@ The method was designed on this dataset. See the notebook for confidence interva
 | Mitsubishi, wear at joint 3, fixed movement | 83% | **92%** |
 | Mitsubishi, wear at joint 3, changing movement | **27%** | 14% |
 
-It transfers when the robot repeats a fixed movement, and **fails when the movement changes** from cycle to cycle. There are few independent fault cases here, and the UR5 weight result came after we corrected that robot's motor constants, so it still needs confirmation.
+It transfers when the robot repeats a fixed movement, and **fails when the movement changes** from cycle to cycle. A better torque predictor repaired one of the two changing-movement tasks (16% to 83%) but not the other (12% to 3%). There are few independent fault cases here, and the UR5 weight result came after we corrected that robot's motor constants, so it still needs confirmation.
 
 **Warning for users of the UR5 dataset:** in three of its four tasks, the faulty recordings use a different arm posture than the healthy ones. We leave those tasks out, because any method would call them "unusual".
 

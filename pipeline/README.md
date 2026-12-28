@@ -33,6 +33,27 @@ python other_robots.py
 
 The first command downloads about 1.3 GB and can take an hour or more. The second takes about 20 minutes. To score again from zero, delete `results/other_*.csv` and `cache/other_*.npy`.
 
+### The thesis experiments
+
+```
+git clone https://github.com/vorausrobotik/voraus-ad-dataset published_detector
+pip install "FrEIA @ git+https://github.com/VLL-HD/FrEIA@14484f1f875d5c4fedb9c4ff9d7eaa3f276bf150" pydantic
+python published_detector.py 177 178 179
+python experiments.py
+python changing_movement.py
+python final_tables.py
+python alarm_compare.py
+python figures.py
+```
+
+| Step | File | What it does | Time |
+|---|---|---|---|
+| 9 | `published_detector.py` | Trains MVT-Flow, the published detector, and asks it for the joint | 10 to 15 min per seed |
+| 10 | `experiments.py` | Other methods, the method with parts changed, and weights added on paper | 10 min |
+| 11 | `changing_movement.py` | Better torque predictors for changing movements (needs the Mitsubishi data) | 15 min |
+| 12 | `final_tables.py`, `alarm_compare.py` | All final numbers, saved as `results/final_*` | 1 min |
+| 13 | `figures.py` | The figures | 1 min |
+
 ## Data
 
 * voraus-AD (Brockmann et al., 2024), CC BY-NC-SA 4.0, non-commercial use

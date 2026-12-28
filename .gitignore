@@ -11,3 +11,4 @@ __pycache__/
 ~$*
 *.docx
 pipeline/other_robots/
+pipeline/published_detector/

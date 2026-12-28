@@ -1,0 +1,101 @@
+recording,healthy,fault,true_joint,robot,name,seed,cycle,largest_error,physics,kind,error_growth,outside
+3100,True,,0,Mitsubishi,3100,2,20,6,4,friction,-0.22665133577685295,0.0
+3100,True,,0,Mitsubishi,3100,2,21,6,4,friction,-0.6873062006580838,0.0
+3100,True,,0,Mitsubishi,3100,2,22,6,4,friction,0.1423237844277728,0.0
+3100,True,,0,Mitsubishi,3100,2,23,2,4,friction,-0.5288162308734974,0.0
+3100,True,,0,Mitsubishi,3100,2,24,2,4,friction,-0.8242878568579403,0.0
+3100,True,,0,Mitsubishi,3100,2,25,6,4,friction,-0.4775753756342767,0.0
+3100,True,,0,Mitsubishi,3100,2,26,5,4,friction,0.03295484625146302,0.0
+3100,True,,0,Mitsubishi,3100,2,27,2,4,friction,-0.14025281634374112,0.0
+3100,True,,0,Mitsubishi,3100,2,28,2,4,friction,-0.4573096049031391,0.0
+3100,True,,0,Mitsubishi,3100,2,29,3,2,friction,0.5923161122580094,0.0
+3100,True,,0,Mitsubishi,3100,2,30,6,4,friction,0.2705069220975916,0.0
+3100,True,,0,Mitsubishi,3100,2,31,6,6,friction,-0.2590797520474913,0.0
+3100,True,,0,Mitsubishi,3100,2,32,2,6,friction,-0.729174618246809,0.0
+3100,True,,0,Mitsubishi,3100,2,33,2,4,friction,-0.579729517506799,0.0
+3100,True,,0,Mitsubishi,3100,2,34,3,4,friction,0.4080463821387212,0.0
+3100,True,,0,Mitsubishi,3100,2,35,2,6,friction,-0.6772052703607495,0.0
+3100,True,,0,Mitsubishi,3100,2,36,2,2,friction,1.133223848612198,0.0
+3100,True,,0,Mitsubishi,3100,2,37,5,4,friction,-0.664371856503582,0.0
+3100,True,,0,Mitsubishi,3100,2,38,3,4,friction,0.22083113485154704,0.15748031496062992
+3100,True,,0,Mitsubishi,3100,2,39,6,4,friction,0.1831522971055457,0.0
+3100,True,,0,Mitsubishi,3100,2,40,4,4,friction,-0.6825750513262255,0.0
+3100,True,,0,Mitsubishi,3100,2,41,4,4,friction,-0.68195213106359,0.0
+3100,True,,0,Mitsubishi,3100,2,42,6,4,friction,-0.43384360959691515,0.0
+3100,True,,0,Mitsubishi,3100,2,43,6,4,friction,-0.27119989246060056,0.0
+3100,True,,0,Mitsubishi,3100,2,44,2,6,friction,-0.5685403052995759,0.0
+3100,True,,0,Mitsubishi,3100,2,45,6,4,friction,0.16864326080760983,0.0
+3100,True,,0,Mitsubishi,3100,2,46,3,6,friction,0.7562742892969743,0.0
+3100,True,,0,Mitsubishi,3100,2,47,4,4,friction,-0.04538061048031924,0.0
+3100,True,,0,Mitsubishi,3100,2,48,2,4,friction,-0.5911366135226216,0.0
+3100,True,,0,Mitsubishi,3100,2,49,6,4,friction,-0.22272223974503427,0.0
+3100,True,,0,Mitsubishi,3100,2,50,2,6,friction,-0.6437773574576133,0.0
+3100,True,,0,Mitsubishi,3100,2,51,6,6,friction,-0.37467122001990577,0.0
+3100,True,,0,Mitsubishi,3100,2,52,6,4,friction,-0.6538564396616071,0.0
+3100,True,,0,Mitsubishi,3100,2,53,6,4,friction,-0.32904751721347386,0.0
+3100,True,,0,Mitsubishi,3100,2,54,4,4,friction,-0.6592197398373444,0.0
+3100,True,,0,Mitsubishi,3100,2,55,2,4,friction,-0.43529079497065104,0.0
+3100,True,,0,Mitsubishi,3100,2,56,6,6,motor,0.7796592856931781,0.0
+3100,True,,0,Mitsubishi,3100,2,57,2,4,friction,-0.43700672332811097,0.0
+3100,True,,0,Mitsubishi,3100,2,58,2,4,friction,-0.22594495685612884,0.0
+3100,True,,0,Mitsubishi,3100,2,59,2,4,friction,-0.22383895259304878,0.0
+3100,True,,0,Mitsubishi,3100,2,60,6,4,friction,-0.026123413227066867,0.0
+3100,True,,0,Mitsubishi,3100,2,61,6,6,friction,0.21414107216738673,0.0
+3100,True,,0,Mitsubishi,3100,2,62,6,4,friction,-0.3069507910598028,0.0
+3100,True,,0,Mitsubishi,3100,2,63,4,6,friction,-0.4013167865938165,0.0
+3100,True,,0,Mitsubishi,3100,2,64,2,2,friction,2.5897982711069765,0.29457364341085274
+3100,True,,0,Mitsubishi,3100,2,65,4,4,friction,-0.7801820097290889,0.183206106870229
+3100,True,,0,Mitsubishi,3100,2,66,3,4,friction,-0.9130220320506859,0.0
+3100,True,,0,Mitsubishi,3100,2,67,2,4,friction,-0.3457324608365188,0.0
+3100,True,,0,Mitsubishi,3100,2,68,2,4,friction,-0.4007271714653286,0.0
+3100,True,,0,Mitsubishi,3100,2,69,6,6,friction,-0.3775155530606145,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,70,2,6,friction,0.12164434841158878,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,71,2,2,friction,1.258102671528089,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,72,2,2,friction,1.441669623972462,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,73,2,6,friction,0.2144346866969613,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,74,2,1,friction,1.3771477197039328,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,75,5,1,friction,2.7506789653384938,0.17829457364341086
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,76,2,6,friction,0.9816772999472717,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,77,5,1,friction,1.7221108182638585,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,78,2,4,friction,0.41060575657885856,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,79,5,4,friction,0.1587263679124216,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,80,5,3,friction,1.6497720930255895,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,81,2,6,friction,1.0522449208826257,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,82,2,2,friction,1.9455948021200253,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,83,2,3,friction,1.102316584150539,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,84,2,2,friction,2.727225915591809,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,85,2,6,motor,2.7948609457928435,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,86,2,6,friction,0.9013073188725754,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,87,2,5,motor,1.5215669383845907,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,88,2,2,friction,3.3614894409485565,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,89,2,5,motor,1.8471658231247183,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,90,3,2,friction,2.0905387858262783,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,91,5,5,motor,1.8894445231759056,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,92,2,5,motor,2.342555411232496,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,93,5,5,motor,2.7746086723316417,0.203125
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,94,2,5,motor,2.414072704521985,0.1889763779527559
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,95,2,5,motor,3.510320698005524,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,96,5,5,motor,2.6684713629551955,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,97,5,5,motor,2.569074520639785,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,98,2,5,motor,2.867033619941084,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,99,5,5,motor,2.6035201917830655,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,100,2,5,motor,4.596294382390705,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,101,2,5,motor,2.6166815769940053,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,102,2,5,motor,2.789761229481272,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,103,5,5,motor,2.466812675658592,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,104,2,5,motor,2.274060970265498,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,105,2,4,friction,2.975893174333054,0.1968503937007874
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,106,5,5,motor,3.42860765848781,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,107,2,5,motor,2.754548983274749,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,108,2,5,motor,3.8810078434266697,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,109,2,5,motor,4.082545513651954,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,110,5,5,motor,4.718054952596026,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,111,2,5,motor,5.545485570584552,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,112,5,5,motor,3.801948201512211,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,113,5,5,motor,3.87369473630075,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,114,2,5,motor,5.179085378257611,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,115,2,5,motor,4.980554229917347,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,116,5,5,motor,4.2509413547065975,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,117,5,5,motor,4.986646602606477,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,118,2,5,motor,5.662190817467333,0.0
+3100,False,Lubricant loss,3,Mitsubishi,3100,2,119,5,5,motor,4.561529489941647,0.0

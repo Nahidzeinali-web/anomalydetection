@@ -38,10 +38,11 @@ def interval(t, column, against=None, draws=4000):
     return 100 * hit.mean(), 100 * lo, 100 * hi
 
 
-def held_out(share=1.0):
+def held_out(share=1.0, t=None):
     """Fair test: every fault group (fault type + joint, all its settings) is scored by the version that does best on the
     other groups. Returns the cycles with a "held_out" column, and the version chosen for each group."""
-    t = joints(); t = t[t["share"] == share].reset_index(drop=True); group = t["category"].astype(str) + "_" + t["true_joint"].astype(str)
+    if t is None: t = joints(); t = t[t["share"] == share]
+    t = t.reset_index(drop=True); group = t["category"].astype(str) + "_" + t["true_joint"].astype(str)
     hit = t[VERSIONS].eq(t["true_joint"], axis=0); per = hit.groupby([group, t["setting"]]).mean(); t["held_out"] = 0; chosen = {}
     for g in group.unique():
         chosen[g] = per.drop(g, level=0).mean().idxmax(); t.loc[group == g, "held_out"] = t.loc[group == g, chosen[g]]

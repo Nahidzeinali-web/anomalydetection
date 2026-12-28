@@ -27,8 +27,8 @@ def fault_halves(cycles):
     dev = np.sort(dev); return dev, np.setdiff1d(np.flatnonzero(cycles["category"] != NORMAL), dev)
 
 
-def alarm_results(run, share, seed):
-    """The alarm on the development and final groups."""
+def alarm_per_cycle(run, share, seed):
+    """For every cycle: does the alarm go off?  Also returns the two quantities it is based on."""
     signals, row_cycle, cycles = load(); pred, used = predictions(run, share, seed)
     error = np.c_[signals["sensor"], signals["motor"]].astype(float) - pred
     count = np.bincount(row_cycle); start = np.r_[0, np.cumsum(count)[:-1]]
@@ -36,7 +36,12 @@ def alarm_results(run, share, seed):
     growth = lambda m: ((m - m[used].mean(0)) / m[used].std(0))
     offset = mean(error); shape = growth(mean(np.abs(error - offset[row_cycle]))).mean(1)
     limit = np.quantile(shape[used], 0.99)             # 99% of normal training cycles stay below it
-    alarm = (shape > limit) | (np.abs(growth(offset)).max(1) > OFFSET_LIMIT)
+    return (shape > limit) | (np.abs(growth(offset)).max(1) > OFFSET_LIMIT), shape, offset, used, cycles
+
+
+def alarm_results(run, share, seed):
+    """The alarm on the development and final groups."""
+    alarm, shape, offset, used, cycles = alarm_per_cycle(run, share, seed)
     cat, setting = cycles["category"].to_numpy(), cycles["setting"].to_numpy(); dev, final = fault_halves(cycles); out = {}
     for half, healthy, faulty in (("development", np.flatnonzero(setting == 73), dev), ("final", np.flatnonzero(np.isin(setting, [74, 75, 76])), final)):
         by = {FAULTS[c]: faulty[cat[faulty] == c] for c in FAULTS}
