@@ -5,3 +5,8 @@
 .venv/
 venv/
 .DS_Store
+
+pipeline/cache/
+__pycache__/
+~$*
+*.docx

@@ -1,0 +1,37 @@
+{
+ "run": "full_seed1",
+ "share": 1.0,
+ "seed": 1,
+ "training_cycles": 948,
+ "drift": 1.4636856582975302,
+ "auroc": {
+  "Friction": 0.9500795544948291,
+  "Added weight": 0.9651184138057647,
+  "Collision: foam": 0.8194775921506231,
+  "Collision: cable": 0.7712808273667462,
+  "Collision: carton": 0.8287047081796486,
+  "Missed can": 1.0,
+  "Lost can": 0.9535896278139715,
+  "Can weight": 0.8945405727923628,
+  "Entangled cable": 1.0,
+  "Wrong grip position": 0.9015513126491648,
+  "Motor commutation": 0.994314982167279,
+  "Wobbling platform": 0.9834870670192866
+ },
+ "mean_auroc": 0.9218453882033062,
+ "false_alarm_rate": 0.1575178997613365,
+ "detected": {
+  "Friction": 0.875,
+  "Added weight": 0.9294871794871795,
+  "Collision: foam": 0.5694444444444444,
+  "Collision: cable": 0.5208333333333334,
+  "Collision: carton": 0.5,
+  "Missed can": 1.0,
+  "Lost can": 0.9054054054054054,
+  "Can weight": 0.8125,
+  "Entangled cable": 1.0,
+  "Wrong grip position": 0.8333333333333334,
+  "Motor commutation": 1.0,
+  "Wobbling platform": 1.0
+ }
+}
