@@ -26,7 +26,20 @@ Guessing gives about 17%. The scores cover all 389 faulty cycles with a known jo
 
 **Known limit:** weight on joint 1 cannot be told apart from weight on joint 2, because sensor drift hides the tiny difference. On joints 3 to 6, added weight is located correctly 95% of the time.
 
-These results come from one robot and one task, and the method was designed on this dataset. See the notebook for confidence intervals and limits.
+The method was designed on this dataset. See the notebook for confidence intervals and limits.
+
+## Does it work on other robots?
+
+| Test | Blame the biggest error | Physics-based method |
+|---|---|---|
+| UR5, weight at the gripper | 0% | **98%** |
+| UR5, friction at joint 3 | 98% | **100%** |
+| Mitsubishi, wear at joint 3, fixed movement | 83% | **92%** |
+| Mitsubishi, wear at joint 3, changing movement | **27%** | 14% |
+
+It transfers when the robot repeats a fixed movement, and **fails when the movement changes** from cycle to cycle. There are few independent fault cases here, and the UR5 weight result came after we corrected that robot's motor constants, so it still needs confirmation.
+
+**Warning for users of the UR5 dataset:** in three of its four tasks, the faulty recordings use a different arm posture than the healthy ones. We leave those tasks out, because any method would call them "unusual".
 
 ## Main weakness: false alarms
 
@@ -53,3 +66,5 @@ python run_pipeline.py
 Brockmann, Rudolph, Rosenhahn and Wandt, [*The voraus-AD Dataset for Anomaly Detection in Robot Applications*](https://arxiv.org/abs/2311.04765), 2024.
 See the [official project](https://github.com/vorausrobotik/voraus-ad-dataset).
 The dataset is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (non-commercial use).
+
+The other robots: [UR5 cross-task dataset](https://doi.org/10.5281/zenodo.24983460) (Zafar and Qin, 2026, CC BY 4.0) and [ME-AD](https://doi.org/10.5281/zenodo.20817531) (Giacomuzzo et al., 2026, CC BY-SA 4.0). See the [pipeline README](pipeline/README.md) to run that test.

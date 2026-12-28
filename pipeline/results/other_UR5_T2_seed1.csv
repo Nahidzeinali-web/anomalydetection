@@ -1,0 +1,261 @@
+recording,healthy,fault,true_joint,robot,name,seed,cycle,largest_error,physics,kind,error_growth,outside
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,0,2,2,weight,951.4191570035346,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,1,2,2,weight,951.1865003860145,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,2,2,2,weight,951.6613646045156,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,3,2,2,weight,952.0034185280409,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,4,2,2,weight,951.8258482114455,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,5,2,2,weight,951.6566709988057,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,6,2,2,weight,951.8531453523063,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,7,2,2,weight,952.1776262703038,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,8,2,2,weight,951.8292005128927,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,9,2,2,weight,952.6020041051867,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,10,2,2,weight,951.8828478316697,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,11,2,2,weight,952.2076500009221,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,12,2,2,weight,951.7497163250541,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,13,2,2,weight,951.9906434194908,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,14,2,2,weight,950.9859761915136,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,15,2,2,weight,951.6642573027312,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,16,2,2,weight,952.0315694683605,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,17,2,2,weight,952.0498535699347,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,18,2,2,weight,950.9612470775236,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,19,2,2,weight,952.2421747554635,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,20,2,2,weight,952.3974143037544,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,21,2,2,weight,952.1749284188726,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,22,2,2,weight,952.2812813648338,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,23,2,2,weight,951.6354021804914,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,24,2,2,weight,951.8752627803715,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,25,2,2,weight,951.8687905769985,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,26,2,2,weight,952.4372698418978,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,27,2,2,weight,951.8907944763305,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,28,2,2,weight,952.4414554215567,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,29,2,2,weight,952.3313336763589,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,30,2,2,weight,952.4438273549249,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,31,2,2,weight,952.1731869730028,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,32,2,2,weight,951.9066715300997,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,33,2,2,weight,952.5690101726342,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,34,2,2,weight,952.1148558781146,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,35,2,2,weight,951.9312009299769,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,36,2,2,weight,952.0384001390245,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,37,2,2,weight,952.5768366806374,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,38,2,2,weight,952.7444972112424,1.0
+T2_A2_1.5kg,False,Added weight,6,UR5,T2,1,39,2,3,weight,762.0979333299188,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,40,2,2,weight,944.7752125371144,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,41,2,2,weight,944.8741718390905,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,42,2,2,weight,945.7614630243701,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,43,2,2,weight,945.2852003998595,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,44,2,2,weight,945.526670054475,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,45,2,2,weight,945.5933664755154,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,46,2,2,weight,946.0542983471968,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,47,2,2,weight,946.3935573870162,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,48,2,2,weight,945.8838644878832,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,49,2,2,weight,945.6220732504315,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,50,2,2,weight,945.7673036151359,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,51,2,2,weight,945.9075095914408,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,52,2,2,weight,945.4456257963179,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,53,2,2,weight,945.6280391897677,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,54,2,2,weight,945.8345835894519,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,55,2,2,weight,944.9145242572472,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,56,2,2,weight,945.1249300752771,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,57,2,2,weight,945.3221432498113,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,58,2,2,weight,945.0775385098294,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,59,2,2,weight,945.2221864750841,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,60,2,2,weight,945.3510674106537,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,61,2,2,weight,944.907261542166,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,62,2,2,weight,945.751727741679,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,63,2,2,weight,945.5841720738773,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,64,2,2,weight,946.2989635584236,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,65,2,2,weight,945.2281767064305,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,66,2,2,weight,945.4511968801918,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,67,2,2,weight,946.1578903023847,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,68,2,2,weight,945.668147737918,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,69,2,2,weight,945.5139429606901,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,70,2,2,weight,946.2285012618026,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,71,2,2,weight,946.1429798501862,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,72,2,2,weight,945.8832842573814,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,73,2,2,weight,945.4007760762147,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,74,2,2,weight,944.6496045789067,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,75,2,2,weight,945.5710232045839,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,76,2,2,weight,945.5678731505776,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,77,2,2,weight,945.0232104460187,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,78,2,2,weight,945.8791261109442,1.0
+T2_A2_2kg,False,Added weight,6,UR5,T2,1,79,2,3,weight,768.5431479370569,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,80,2,2,weight,934.7982428495035,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,81,2,2,weight,934.9836763652894,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,82,2,2,weight,934.5618743596154,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,83,2,2,weight,935.1358811842005,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,84,2,2,weight,935.7563621502376,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,85,2,2,weight,935.1014949266064,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,86,2,2,weight,935.0911498163268,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,87,2,2,weight,934.2762718951534,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,88,2,2,weight,935.6602734765166,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,89,2,2,weight,935.2253333718446,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,90,2,2,weight,934.9120545103782,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,91,2,2,weight,934.6037613046254,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,92,2,2,weight,935.5720803184414,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,93,2,2,weight,934.7156349735279,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,94,2,2,weight,934.9569294271884,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,95,2,2,weight,934.7000775754515,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,96,2,2,weight,934.2600910505188,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,97,2,2,weight,933.7869963992531,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,98,2,2,weight,935.2867056826448,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,99,2,2,weight,934.7364212844208,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,100,2,2,weight,934.239420910325,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,101,2,2,weight,933.9161501536646,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,102,2,2,weight,933.6905485665361,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,103,2,2,weight,933.82798090774,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,104,2,2,weight,933.2923592064722,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,105,2,2,weight,933.990500990224,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,106,2,2,weight,933.8487908428601,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,107,2,2,weight,934.4592613760738,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,108,2,2,weight,933.4093216308191,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,109,2,2,weight,934.6177437564232,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,110,2,2,weight,935.597614265101,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,111,2,2,weight,933.8899841314136,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,112,2,2,weight,934.5812137932056,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,113,2,2,weight,933.920769485364,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,114,2,2,weight,934.6075854638752,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,115,2,2,weight,933.581345773459,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,116,2,2,weight,934.0816479349454,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,117,2,2,weight,933.2261505309838,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,118,2,2,weight,934.0673306387172,1.0
+T2_A2_3kg,False,Added weight,6,UR5,T2,1,119,2,3,weight,756.5497555750343,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,120,3,3,weight,427.36479760908264,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,121,3,3,weight,428.39513155419496,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,122,3,3,weight,427.7221739679208,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,123,3,3,weight,427.7360513044751,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,124,3,3,weight,427.70477024594857,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,125,3,3,weight,427.87073298968625,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,126,3,3,weight,427.68965894187664,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,127,3,3,weight,428.67073233235027,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,128,3,3,weight,428.13404261575346,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,129,3,3,weight,429.1942557189538,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,130,3,3,weight,428.1905706917962,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,131,3,3,weight,428.7009580318441,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,132,3,3,weight,427.9953488992062,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,133,3,3,weight,428.7065210153185,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,134,3,3,weight,428.8678632201896,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,135,3,3,weight,429.46563110502467,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,136,3,3,weight,428.90916538591813,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,137,3,3,weight,429.11201244131513,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,138,3,3,weight,429.15299275701017,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,139,3,3,weight,429.12900477658405,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,140,3,3,weight,428.7069753022708,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,141,3,3,weight,429.1301102472312,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,142,3,3,weight,429.48397904729626,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,143,3,3,weight,428.9066793454493,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,144,3,3,weight,428.7818845275829,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,145,3,3,weight,430.00403790296497,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,146,3,3,weight,429.795857899538,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,147,3,3,weight,429.32096926103276,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,148,3,3,weight,429.2035867443974,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,149,3,3,weight,429.1701217459519,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,150,3,3,weight,428.8050465199674,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,151,3,3,weight,429.3597618067926,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,152,3,3,weight,430.45291809268065,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,153,3,3,weight,429.4606966776725,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,154,3,3,weight,430.1439916710845,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,155,3,3,weight,430.0112789785876,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,156,3,3,weight,429.9243096535635,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,157,3,3,weight,429.2415992459261,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,158,3,3,weight,430.31974838639127,1.0
+T2_A3_14duct,False,Friction,3,UR5,T2,1,159,3,5,weight,334.58774564209006,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,160,3,3,motor,392.66730574429863,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,161,3,3,motor,391.66835986446625,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,162,3,3,motor,392.83864246130594,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,163,3,3,motor,392.5727524026356,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,164,3,3,motor,392.1814831033173,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,165,3,3,motor,391.3769492216963,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,166,3,3,motor,392.2898805242302,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,167,3,3,motor,392.1235521851584,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,168,3,3,motor,392.4822979795393,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,169,3,3,motor,392.5411218820945,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,170,3,3,motor,392.6333581241635,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,171,3,3,motor,392.88042920232436,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,172,3,3,motor,392.22718518765015,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,173,3,3,motor,392.5982659100032,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,174,3,3,motor,392.29853379172573,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,175,3,3,motor,393.48633402638393,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,176,3,3,motor,393.3390372082551,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,177,3,3,motor,392.8807268737067,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,178,3,3,motor,393.3347585005941,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,179,3,3,motor,392.47358661062503,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,180,3,3,motor,393.45332184827174,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,181,3,3,motor,392.8093099176911,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,182,3,3,motor,393.7584859654598,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,183,3,3,motor,392.56162520300387,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,184,3,3,motor,393.6096308485838,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,185,3,3,motor,392.3391599307012,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,186,3,3,motor,393.88373533582035,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,187,3,3,motor,393.13139183910675,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,188,3,3,motor,393.8174750799246,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,189,3,3,motor,392.78779361806056,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,190,3,3,motor,393.8643508246128,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,191,3,3,motor,393.5773047163494,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,192,3,3,motor,393.23916737421587,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,193,3,3,motor,393.52005057013395,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,194,3,3,motor,394.2647523037156,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,195,3,3,motor,394.83978112574886,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,196,3,3,motor,394.08598533021154,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,197,3,3,motor,394.2729582437705,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,198,3,3,motor,395.0308152593231,1.0
+T2_A3_7duct,False,Friction,3,UR5,T2,1,199,3,5,weight,312.79300495098937,1.0
+T2_healthy,True,,0,UR5,T2,1,320,5,1,weight,-0.21968172311778547,0.0
+T2_healthy,True,,0,UR5,T2,1,321,5,2,weight,-0.5512019358567978,0.0
+T2_healthy,True,,0,UR5,T2,1,322,6,1,weight,-0.687160325810389,0.0
+T2_healthy,True,,0,UR5,T2,1,323,2,3,weight,-0.49437802434331696,0.0
+T2_healthy,True,,0,UR5,T2,1,324,3,1,weight,-0.5019279990187282,0.0
+T2_healthy,True,,0,UR5,T2,1,325,2,1,weight,-0.6379507476264062,0.0
+T2_healthy,True,,0,UR5,T2,1,326,6,1,weight,-0.09151322084873074,0.0
+T2_healthy,True,,0,UR5,T2,1,327,6,1,weight,-0.8175937104417109,0.0
+T2_healthy,True,,0,UR5,T2,1,328,5,1,weight,-0.8084664748904636,0.0
+T2_healthy,True,,0,UR5,T2,1,329,2,1,weight,-0.45154572732646114,0.0
+T2_healthy,True,,0,UR5,T2,1,330,2,1,weight,-0.6856463132734834,0.0
+T2_healthy,True,,0,UR5,T2,1,331,2,1,weight,-0.6160516647188384,0.0
+T2_healthy,True,,0,UR5,T2,1,332,5,2,friction,-0.8222066590868389,0.0
+T2_healthy,True,,0,UR5,T2,1,333,2,1,weight,-0.6701148741207098,0.0
+T2_healthy,True,,0,UR5,T2,1,334,2,2,weight,-0.6962990991015084,0.0
+T2_healthy,True,,0,UR5,T2,1,335,5,1,weight,-0.6105786057370443,0.0
+T2_healthy,True,,0,UR5,T2,1,336,5,2,weight,-0.7468323593089883,0.0
+T2_healthy,True,,0,UR5,T2,1,337,5,1,weight,-0.5634793253885267,0.0
+T2_healthy,True,,0,UR5,T2,1,338,2,1,weight,-0.3484847129433895,0.0
+T2_healthy,True,,0,UR5,T2,1,339,3,2,weight,0.18248417946511566,0.0
+T2_healthy,True,,0,UR5,T2,1,340,5,1,weight,-0.5497385451256555,0.0
+T2_healthy,True,,0,UR5,T2,1,341,5,2,weight,-0.6836497409644055,0.0
+T2_healthy,True,,0,UR5,T2,1,342,2,2,weight,-0.4798417755285287,0.0
+T2_healthy,True,,0,UR5,T2,1,343,2,2,weight,-0.33145661149821065,0.0
+T2_healthy,True,,0,UR5,T2,1,344,2,2,weight,-0.20754925636617058,0.0
+T2_healthy,True,,0,UR5,T2,1,345,2,2,weight,-0.31622233359320995,0.0
+T2_healthy,True,,0,UR5,T2,1,346,2,2,weight,-0.3658138009304713,0.0
+T2_healthy,True,,0,UR5,T2,1,347,5,2,weight,-0.42054483234457685,0.0
+T2_healthy,True,,0,UR5,T2,1,348,2,1,weight,-0.509328458887952,0.0
+T2_healthy,True,,0,UR5,T2,1,349,5,2,weight,-0.6579600233471506,0.0
+T2_healthy,True,,0,UR5,T2,1,350,2,2,weight,-0.5664686278630341,0.0
+T2_healthy,True,,0,UR5,T2,1,351,5,2,weight,-0.15141695354053128,0.0
+T2_healthy,True,,0,UR5,T2,1,352,2,2,weight,0.8286995590589562,0.0
+T2_healthy,True,,0,UR5,T2,1,353,2,2,weight,-0.1108209931600516,0.0
+T2_healthy,True,,0,UR5,T2,1,354,2,2,weight,0.14821034202606723,0.0
+T2_healthy,True,,0,UR5,T2,1,355,5,2,weight,-0.6356079421432902,0.0
+T2_healthy,True,,0,UR5,T2,1,356,3,2,weight,-0.27112843836556744,0.0
+T2_healthy,True,,0,UR5,T2,1,357,2,2,weight,-0.16759817366758603,0.0
+T2_healthy,True,,0,UR5,T2,1,358,3,2,weight,-0.19894316228316378,0.0
+T2_healthy,True,,0,UR5,T2,1,359,5,2,weight,-0.4867019789917611,0.0
+T2_healthy,True,,0,UR5,T2,1,360,2,2,weight,-0.19080543325083524,0.0
+T2_healthy,True,,0,UR5,T2,1,361,2,2,weight,-0.47291803937739124,0.0
+T2_healthy,True,,0,UR5,T2,1,362,5,2,weight,-0.4606642737426491,0.0
+T2_healthy,True,,0,UR5,T2,1,363,5,2,weight,-0.6287452003074535,0.0
+T2_healthy,True,,0,UR5,T2,1,364,2,2,weight,0.3755413129262734,0.0
+T2_healthy,True,,0,UR5,T2,1,365,2,2,weight,-0.5892561848306487,0.0
+T2_healthy,True,,0,UR5,T2,1,366,2,2,weight,-0.8034794491358274,0.0
+T2_healthy,True,,0,UR5,T2,1,367,3,2,weight,-0.30383775375162286,0.0
+T2_healthy,True,,0,UR5,T2,1,368,2,2,weight,-0.2617859381439937,0.0
+T2_healthy,True,,0,UR5,T2,1,369,5,2,weight,-0.3819595898177246,0.0
+T2_healthy,True,,0,UR5,T2,1,370,3,2,weight,-0.6768510712586485,0.0
+T2_healthy,True,,0,UR5,T2,1,371,5,2,weight,-0.1797434984531324,0.0
+T2_healthy,True,,0,UR5,T2,1,372,5,2,weight,-0.4414001959037435,0.0
+T2_healthy,True,,0,UR5,T2,1,373,3,2,weight,-0.15316262064637076,0.0
+T2_healthy,True,,0,UR5,T2,1,374,2,2,weight,-0.47912806012273607,0.0
+T2_healthy,True,,0,UR5,T2,1,375,3,2,weight,-0.17152370816329995,0.0
+T2_healthy,True,,0,UR5,T2,1,376,5,2,weight,0.17654037509206388,0.0
+T2_healthy,True,,0,UR5,T2,1,377,3,2,weight,-0.004318122855374584,0.0
+T2_healthy,True,,0,UR5,T2,1,378,5,2,weight,-0.3538870371606005,0.0
+T2_healthy,True,,0,UR5,T2,1,379,3,1,motor,78.19436339196388,0.0

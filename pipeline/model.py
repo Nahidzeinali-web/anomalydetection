@@ -20,18 +20,15 @@ def chosen_cycles(cycles, share, seed):
     return pick, np.arange(len(pick)) % FOLDS            # shuffled cycles and the fold each belongs to
 
 
-def train_fold(run, share, seed, fold):
-    torch.manual_seed(100 * seed + fold); torch.set_num_threads(3)
-    signals, row_cycle, cycles = load()
-    pick, part = chosen_cycles(cycles, share, seed)
-    rows = np.isin(row_cycle, pick[part != fold])
-    x = np.concatenate([signals["q"], signals["v"], signals["a"]], 1); y = np.concatenate([signals["sensor"], signals["motor"]], 1)
+def fit_network(x, y, row_cycle, rows, seed, lags=LAGS):
+    """Train on the chosen rows; return the prediction for every row. x: commanded motion, y: torques."""
+    torch.manual_seed(seed); torch.set_num_threads(3)
     x = torch.tensor((x - x[rows].mean(0)) / (x[rows].std(0) + 1e-6)); my, sy = y[rows].mean(0), y[rows].std(0)
     y = torch.tensor((y - my) / sy)
     n = np.arange(len(x)); first = np.searchsorted(row_cycle, row_cycle, "left"); last = np.searchsorted(row_cycle, row_cycle, "right") - 1
-    index = torch.tensor(np.stack([np.clip(n + lag, first, last) for lag in LAGS], 1))
+    index = torch.tensor(np.stack([np.clip(n + lag, first, last) for lag in lags], 1))
     nn = torch.nn
-    net = nn.Sequential(nn.Linear(18 * len(LAGS), 256), nn.ReLU(), nn.Linear(256, 256), nn.ReLU(), nn.Linear(256, 128), nn.ReLU(), nn.Linear(128, 12))
+    net = nn.Sequential(nn.Linear(x.shape[1] * len(lags), 256), nn.ReLU(), nn.Linear(256, 256), nn.ReLU(), nn.Linear(256, 128), nn.ReLU(), nn.Linear(128, y.shape[1]))
     opt = torch.optim.Adam(net.parameters(), 2e-3); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, STEPS)
     usable = torch.tensor(np.flatnonzero(rows))
     for _ in range(STEPS):
@@ -39,8 +36,16 @@ def train_fold(run, share, seed, fold):
         loss = (net(x[index[i]].flatten(1)) - y[i]).abs().mean(); opt.zero_grad(); loss.backward(); opt.step(); sch.step()
     with torch.no_grad():
         pred = torch.cat([net(x[index[i:i + 200000]].flatten(1)) for i in range(0, len(x), 200000)]).numpy() * sy + my
-    np.save(CACHE / f"{run}_fold{fold}.npy", pred.astype("float32"))
-    print(run, "fold", fold, "final loss", round(loss.item(), 4), flush=True)
+    return pred.astype("float32"), loss.item()
+
+
+def train_fold(run, share, seed, fold):
+    signals, row_cycle, cycles = load()
+    pick, part = chosen_cycles(cycles, share, seed)
+    x = np.concatenate([signals["q"], signals["v"], signals["a"]], 1); y = np.concatenate([signals["sensor"], signals["motor"]], 1)
+    pred, loss = fit_network(x, y, row_cycle, np.isin(row_cycle, pick[part != fold]), 100 * seed + fold)
+    np.save(CACHE / f"{run}_fold{fold}.npy", pred)
+    print(run, "fold", fold, "final loss", round(loss, 4), flush=True)
 
 
 def predictions(run, share, seed):

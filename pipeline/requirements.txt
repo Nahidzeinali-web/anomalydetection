@@ -6,3 +6,4 @@ scikit-learn
 torch
 matplotlib
 jinja2
+h5py

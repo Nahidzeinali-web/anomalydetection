@@ -17,7 +17,7 @@ Tried and rejected: letting the zero of every sensor move freely, to absorb drif
 import numpy as np
 from scipy.stats import norm
 from sklearn.covariance import ledoit_wolf
-from arm import frames, identify, link_regressor
+from arm import OFFSET, SIGN, frames, identify, link_regressor
 from data import load
 from model import predictions
 
@@ -32,19 +32,26 @@ KINDS = ["weight", "friction", "motor"]
 
 def fingerprints(run, share=1.0, seed=0):
     signals, row_cycle, cycles = load(); pred, used = predictions(run, share, seed)
-    keep = np.isin(row_cycle, np.r_[used, np.flatnonzero(~cycles["train"])]) & (np.arange(len(row_cycle)) % STRIDE == 0)
+    signals = dict(signals, torque=np.c_[signals["sensor"], signals["motor"]])
+    return summarise(signals, row_cycle, len(cycles), pred, used, np.r_[used, np.flatnonzero(~cycles["train"])], identify()["lengths"])
+
+
+def summarise(signals, row_cycle, n, pred, used, wanted, lengths, sign=SIGN, gain=None, masses=MASSES):
+    """Fingerprints of the wanted cycles. signals["torque"] holds 6 or 12 columns; the last 6 are always the motors.
+    lengths: the arm's dimensions, or None if unknown (then there is no weight explanation)."""
+    keep = np.isin(row_cycle, wanted) & (np.arange(len(row_cycle)) % STRIDE == 0)
     cyc = row_cycle[keep]; s = {k: x[keep].astype(float) for k, x in signals.items()}; full_pred = pred; pred = pred[keep].astype(float)
-    fit = np.isin(cyc, used); n = len(cycles)
-    error = np.c_[s["sensor"], s["motor"]] - pred
+    fit = np.isin(cyc, used); C = pred.shape[1]; M = C - 6        # number of torque signals; where the motors start
+    error = s["torque"] - pred
     count = np.maximum(np.bincount(cyc, minlength=n), 1)
     per_cycle = lambda x: np.bincount(cyc, x, minlength=n) / count
-    q, v, a = s["q"], s["v"], s["a"]; sgn = np.tanh(v / 0.02)
+    q, v, a = s["q"], s["v"], s["a"]; sgn = np.tanh(v / 0.02); elbow = q[:, 1] + sign[1] * sign[2] * q[:, 2]
     # basis functions: gravity shapes, accelerations, motion direction, load
-    common = [np.cos(q[:, 1]), np.sin(q[:, 1]), np.cos(q[:, 1] - q[:, 2]), np.sin(q[:, 1] - q[:, 2]), a[:, 0], a[:, 1], a[:, 2]]
+    common = [np.cos(q[:, 1]), np.sin(q[:, 1]), np.cos(elbow), np.sin(elbow), a[:, 0], a[:, 1], a[:, 2]]
     basis = []
-    for c in range(12):
+    for c in range(C):
         j = c % 6
-        B = np.stack(common + [v[:, j], sgn[:, j], a[:, j], pred[:, 6 + j]], 1)
+        B = np.stack(common + [v[:, j], sgn[:, j], a[:, j], pred[:, M + j]], 1)
         mean, cov = B[fit].mean(0), np.cov(B[fit].T); val, vec = np.linalg.eigh(cov / np.sqrt(np.outer(np.diag(cov), np.diag(cov))))
         good = val > 1e-6
         basis.append(np.c_[np.ones(len(B)), ((B - mean) / np.sqrt(np.diag(cov))) @ (vec[:, good] / np.sqrt(val[good]))])
@@ -52,34 +59,34 @@ def fingerprints(run, share=1.0, seed=0):
     size = [b.shape[1] for b in basis]; at = np.r_[0, np.cumsum(size)]; D = at[-1]
     def project(col, x):                                # x: rows -> cycles x basis size
         return np.stack([per_cycle(basis[col][:, b] * x) for b in range(size[col])], 1) / unit[col]
-    E = np.concatenate([project(c, error[:, c]) for c in range(12)], 1)
+    E = np.concatenate([project(c, error[:, c]) for c in range(C)], 1)
 
     # how strongly each sensor reacts to a real load (slope against the controller's physics signal)
-    gain = np.zeros(12)
-    for c in range(12):
-        j = c % 6; X = np.c_[s["model"][:, j], sgn[:, j], v[:, j], a[:, j], np.ones(len(v))][fit]
-        y = (s["sensor"] if c < 6 else s["motor"])[fit, j]
-        gain[c] = np.linalg.lstsq(X / X.std(0).clip(1e-9), y, rcond=None)[0][0] / X[:, 0].std().clip(1e-9) if j < 5 else 1.0
-    F = frames(q, v, a, identify()["lengths"])
-    weight = np.zeros((n, 6, D, 4)); friction = np.zeros((n, 6, D, 4)); motor = np.zeros((n, 6, D, 1))
+    if gain is None:
+        gain = np.zeros(C)
+        for c in range(C):
+            j = c % 6; X = np.c_[s["model"][:, j], sgn[:, j], v[:, j], a[:, j], np.ones(len(v))][fit]
+            gain[c] = np.linalg.lstsq(X / X.std(0).clip(1e-9), s["torque"][fit, c], rcond=None)[0][0] / X[:, 0].std().clip(1e-9) if j < 5 else 1.0
+    if lengths: F = frames(q, v, a, lengths, sign, OFFSET if sign is SIGN else np.zeros(6))
+    weight = np.zeros((n, 6, D, 4)); friction = np.zeros((n, 6, D, C // 3)); motor = np.zeros((n, 6, D, 1))
     for k in range(6):
-        Y = link_regressor(F, k, point_only=True)
-        for c in range(12):
+        if lengths: Y = link_regressor(F, k, sign, point_only=True)
+        for c in range(C if lengths else 0):
             j = c % 6
             if j <= k:
                 for m in range(4): weight[:, k, at[c]:at[c + 1], m] = gain[c] * project(c, Y[:, j, m])
         level = s["motor"][fit, k].std(); vmax = np.abs(v[:, k]).max()
-        for i, c in enumerate((k, 6 + k)):
+        for i, c in enumerate(range(k, C, 6)):
             friction[:, k, at[c]:at[c + 1], 2 * i] = project(c, sgn[:, k] * level)
             friction[:, k, at[c]:at[c + 1], 2 * i + 1] = project(c, v[:, k] / vmax * level)
-        motor[:, k, at[6 + k]:at[7 + k], 0] = project(6 + k, pred[:, 6 + k])
-    mae = np.stack([per_cycle(np.abs(error[:, c])) for c in range(12)], 1)
+        motor[:, k, at[M + k]:at[M + 1 + k], 0] = project(M + k, pred[:, M + k])
+    mae = np.stack([per_cycle(np.abs(error[:, c])) for c in range(C)], 1)
     # fast ripple: how much each signal's error jumps from one time step to the next
-    full = np.c_[signals["sensor"], signals["motor"]].astype(float) - full_pred; rows = np.bincount(row_cycle); start = np.r_[0, np.cumsum(rows)[:-1]]
+    full = signals["torque"].astype(float) - full_pred; rows = np.bincount(row_cycle); start = np.r_[0, np.cumsum(rows)[:-1]]
     jump = np.diff(full, axis=0, prepend=full[:1]); jump[start] = 0
     ripple = np.log(np.sqrt(np.add.reduceat(jump ** 2, start) / rows[:, None]))
-    return dict(E=E, weight=weight, friction=friction, motor=motor, mae=mae, used=used, gain=gain, ripple=ripple,
-                motor_part=[np.arange(at[6 + k], at[7 + k]) for k in range(6)])
+    return dict(E=E, weight=weight, friction=friction, motor=motor, mae=mae, used=used, gain=gain, ripple=ripple, lengths=lengths, masses=masses,
+                motor_part=[np.arange(at[M + k], at[M + 1 + k]) for k in range(6)])
 
 
 def usual_errors(f):
@@ -95,10 +102,10 @@ def usual_errors(f):
 
 def explain(f, which):
     """Log-likelihood of every (kind, joint) explanation: cycles x 3 x 6, plus the 'no fault' value."""
-    mu, cov, _ = usual_errors(f); a2, a3, d4, d5 = identify()["lengths"]
+    mu, cov, _ = usual_errors(f); a2, a3, d4, d5 = f["lengths"] or np.zeros(4)
     # centre of joint k, seen from the link before it
     end = {1: (0, 0, 0), 2: (a2, 0, 0), 3: (a3, 0, 0), 4: (0, 0, d4), 5: (0, 0, d5)}
-    P = np.linalg.inv(cov); out = np.zeros((len(which), 3, 6)); null = np.zeros(len(which))
+    P = np.linalg.inv(cov); size = f["friction"].shape[-1]; out = np.zeros((len(which), 3, 6)); null = np.zeros(len(which))
     for r, c in enumerate(which):
         e = f["E"][c] - mu; Pe = P @ e; null[r] = -0.5 * e @ Pe
         def fit(H, mean, var):                          # e = H x + noise, x ~ N(mean, var)
@@ -107,10 +114,10 @@ def explain(f, which):
             return -0.5 * (rest @ d - g @ np.linalg.solve(M, g)) - 0.5 * (np.linalg.slogdet(M)[1] + np.log(var).sum())
         for k in range(6):
             var = np.r_[1e-6, [SPREAD ** 2] * 3]
-            options = [fit(m * f["weight"][c, k], np.array([1.0, 0, 0, 0]), var) for m in MASSES]           # after the joint
-            options += [fit(m * f["weight"][c, k - 1], np.r_[1.0, end[k]], var) if k else null[r] for m in MASSES]  # before
-            out[r, 0, k] = np.logaddexp.reduce(options) - np.log(len(options))
-            out[r, 1, k] = fit(f["friction"][c, k], np.zeros(4), np.full(4, FRICTION ** 2))
+            options = [fit(m * f["weight"][c, k], np.array([1.0, 0, 0, 0]), var) for m in f["masses"]]           # after the joint
+            options += [fit(m * f["weight"][c, k - 1], np.r_[1.0, end[k]], var) if k else null[r] for m in f["masses"]]  # before
+            out[r, 0, k] = np.logaddexp.reduce(options) - np.log(len(options)) if f["lengths"] else -np.inf
+            out[r, 1, k] = fit(f["friction"][c, k], np.zeros(size), np.full(size, FRICTION ** 2))
             out[r, 2, k] = fit(f["motor"][c, k], np.zeros(1), np.full(1, MOTOR_GAIN ** 2))
     return out, null
 
@@ -118,7 +125,7 @@ def explain(f, which):
 def largest_error(f):
     """The simple rule: the joint whose error grew most compared with normal cycles (sensor or motor)."""
     usual = f["mae"][f["used"]]; z = (f["mae"] - usual.mean(0)) / usual.std(0)
-    return z, np.maximum(z[:, :6], z[:, 6:]).argmax(1) + 1
+    return z, z.reshape(len(z), -1, 6).max(1).argmax(1) + 1
 
 
 def name_joint(scores):
@@ -129,7 +136,7 @@ def name_joint(scores):
 def motor_ripple(f, which):
     """Extra evidence for a motor fault: does the ripple of joint k's motor grow? cycles x 6"""
     usual = f["ripple"][f["used"]]; z = (f["ripple"] - usual.mean(0)) / usual.std(0)
-    P = np.linalg.inv(1.5 * ledoit_wolf(z[f["used"]])[0]); a = np.diag(P)[6:]; var = 1 / (RIPPLE ** -2 + a); mean = var * (z[which] @ P)[:, 6:]
+    P = np.linalg.inv(1.5 * ledoit_wolf(z[f["used"]])[0]); a = np.diag(P)[-6:]; var = 1 / (RIPPLE ** -2 + a); mean = var * (z[which] @ P)[:, -6:]
     return 0.5 * mean ** 2 / var - 0.5 * np.log(1 + RIPPLE ** 2 * a) + np.log(2) + norm.logcdf(mean / np.sqrt(var))
 
 

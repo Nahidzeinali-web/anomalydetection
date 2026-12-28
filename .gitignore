@@ -10,3 +10,4 @@ pipeline/cache/
 __pycache__/
 ~$*
 *.docx
+pipeline/other_robots/
