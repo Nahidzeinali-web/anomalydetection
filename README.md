@@ -23,8 +23,19 @@ Charts are already saved inside the notebooks.
 | All three | 58% | **83%** |
 
 Guessing gives about 17%. These are early results from one robot and one task, on faulty cycles held back until the method was fixed.
-Those cycles share fault settings with the ones used during development. About 17% of healthy test cycles still raise a false alarm.
+Those cycles share fault settings with the ones used during development.
 See the notebook for confidence intervals and limits.
+
+## Main weakness: false alarms
+
+The robot's sensors drift slowly, and the alarm can mistake that for a fault. A new drift-tolerant alarm helps, but does not solve it:
+
+| | Old alarm | New alarm |
+|---|---|---|
+| False alarms, healthy cycles recorded between the faults | 43% | **18%** |
+| Faults caught (average over 12 types) | **81%** | 72% |
+
+Detection reaches 92% AUROC on the standard test, but only about 83% against those harder healthy cycles.
 
 ## Run it yourself
 

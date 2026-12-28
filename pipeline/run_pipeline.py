@@ -1,6 +1,6 @@
 """Runs everything:  python run_pipeline.py      (about 5 minutes on a recent Mac; finished steps are skipped)
 
-data.py -> arm.py -> model.py -> localize.py -> evaluate.py -> results/ -> results notebook
+data.py -> arm.py -> model.py -> localize.py, drift.py -> evaluate.py -> results/ -> results notebook
 """
 import subprocess
 import sys
@@ -24,7 +24,7 @@ if __name__ == "__main__":
     print("2. Recovering the arm's geometry:", [round(1000 * x, 1) for x in identify()["lengths"]], "mm")
     print("3-5. Training and scoring")
     for run, share, seed in RUNS:
-        if (RESULTS / f"detection_{run}.json").exists():
+        if (RESULTS / f"alarms_{run}.json").exists():
             print(run, "already done"); continue
         with ThreadPoolExecutor(5) as pool:
             list(pool.map(lambda f: call("model.py", run, share, seed, f), [f for f in range(FOLDS) if not (CACHE / f"{run}_fold{f}.npy").exists()]))

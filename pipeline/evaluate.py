@@ -1,4 +1,4 @@
-"""Step 5: score one run. Usage: python evaluate.py <run name> <share of training cycles> <seed>"""
+"""Step 6: score one run. Usage: python evaluate.py <run name> <share of training cycles> <seed>"""
 import json
 import sys
 import numpy as np
@@ -6,6 +6,7 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 from data import FAULTS, NORMAL, RESULTS, WITH_JOINT, load
 from localize import KINDS, explain, fingerprints, halves, largest_error, name_joint, usual_errors
+from drift import compare
 from model import predictions
 
 ALARM = 0.99      # alarm limit: the level that 99% of normal training cycles stay below
@@ -37,6 +38,8 @@ def evaluate(run, share, seed):
                detected={FAULTS[c]: float(alarm[cat == c].mean()) for c in FAULTS})
     (RESULTS / f"detection_{run}.json").write_text(json.dumps(out, indent=1))
     pd.DataFrame({"cycle": np.arange(len(cat)), "category": cat, "test": test, "score": score}).to_csv(RESULTS / f"scores_{run}.csv", index=False)
+
+    (RESULTS / f"alarms_{run}.json").write_text(json.dumps(compare(run, share, seed)))
 
     if run == "full_seed0":       # a few curves for the notebook: normal, 500 g on joint 5, friction on joint 3
         pred, _ = predictions(run, share, seed); keep = {}

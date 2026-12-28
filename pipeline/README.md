@@ -19,7 +19,8 @@ It takes about 5 minutes on a recent Mac. Finished steps are skipped; to redo ev
 | 2 | `arm.py` | Recovers the arm's dimensions from healthy cycles |
 | 3 | `model.py` | Trains networks that predict each joint's torque from the commanded motion |
 | 4 | `localize.py` | Matches the prediction errors to the physics of each possible fault |
-| 5 | `evaluate.py` | Scores detection and joint accuracy for each run |
-| 6 | `summary.py` | Combines the runs, with 95% confidence intervals |
+| 5 | `drift.py` | Raises the alarm while ignoring slow sensor drift |
+| 6 | `evaluate.py` | Scores detection and joint accuracy for each run |
+| 7 | `summary.py` | Combines the runs, with 95% confidence intervals |
 
 Data: voraus-AD (Brockmann et al., 2024), CC BY-NC-SA 4.0, non-commercial use.
