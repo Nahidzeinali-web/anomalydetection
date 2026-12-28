@@ -30,12 +30,10 @@ These results come from one robot and one task, and the method was designed on t
 
 ## Main weakness: false alarms
 
-The robot's sensors drift slowly, and the alarm can mistake that for a fault. A new drift-tolerant alarm helps, but does not solve it:
+The robot's sensors drift slowly, and an alarm can mistake that for a fault. Our alarm ignores moderate drift, but the problem is not solved:
 
-| | Old alarm | New alarm |
-|---|---|---|
-| False alarms, healthy cycles recorded between the faults | 43% | **18%** |
-| Faults caught (average over 12 types) | **81%** | 72% |
+- **18%** of the healthy cycles recorded between the faults still raise a false alarm.
+- **72%** of the faults are caught (average over 12 types).
 
 Detection reaches 92% AUROC on the standard test, but only about 83% against those harder healthy cycles.
 
@@ -49,8 +47,6 @@ cd pipeline
 pip install -r requirements.txt
 python run_pipeline.py
 ```
-
-`preliminary_test.py` is the short first experiment that came before the pipeline.
 
 ## Data source
 

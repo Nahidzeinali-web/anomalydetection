@@ -145,11 +145,11 @@ def loose_motor(f, which, size):
 
 
 def versions(f, which):
-    """Scores of every version that was compared. "first" is the original method, "physics" the one now used."""
+    """Scores of every version that was compared. "physics" is the one now used; the others are only needed for the fair test."""
     base, _ = explain(f, which); ripple = motor_ripple(f, which); out = {}
-    for name, size in (("first", None), ("loose_wide", 1.0), ("loose", 0.3)):
+    for name, size in (("basic", None), ("loose_wide", 1.0), ("loose", 0.3)):
         s = base.copy()
         if size: s[:, 2] = np.logaddexp(s[:, 2], loose_motor(f, which, size)) - np.log(2)
         out[name] = s; s = s.copy(); s[:, 2] += ripple
-        out[{"first": "ripple", "loose_wide": "loose_wide_ripple", "loose": "physics"}[name]] = s
+        out[{"basic": "ripple", "loose_wide": "loose_wide_ripple", "loose": "physics"}[name]] = s
     return out

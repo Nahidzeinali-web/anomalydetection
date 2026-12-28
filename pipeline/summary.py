@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 from data import FAULTS, RESULTS, WITH_JOINT
 
-METHODS = {"largest_error": "Largest-error rule", "first": "Physics, first version", "physics": "Physics, new version"}
-VERSIONS = ["first", "ripple", "loose_wide", "loose_wide_ripple", "loose", "physics"]
+METHODS = {"largest_error": "Largest-error rule", "physics": "Physics"}
+VERSIONS = ["basic", "ripple", "loose_wide", "loose_wide_ripple", "loose", "physics"]
 
 
 def joints():
@@ -17,12 +17,11 @@ def detection():
 
 
 def alarms(share=1.0):
-    """False alarms and faults caught (average over 12 fault types), old and new alarm, in %."""
+    """False alarms and faults caught (average over 12 fault types), in %."""
     keep = [d["run"] for d in detection() if d["share"] == share]; runs = [json.loads((RESULTS / f"alarms_{r}.json").read_text()) for r in keep]; rows = []
     for half in ("development", "final"):
-        for name in ("old", "new"):
-            g = [r[f"{half}_{name}"] for r in runs]; avg = lambda k: 100 * np.mean([list(x[k].values()) for x in g])
-            rows.append(dict(half=half, alarm=name, healthy=g[0]["healthy_cycles"], false_alarms=100 * np.mean([x["false_alarms"] for x in g]), caught=avg("caught"), auroc=avg("auroc")))
+        g = [r[half] for r in runs]; avg = lambda k: 100 * np.mean([list(x[k].values()) for x in g])
+        rows.append(dict(half=half, healthy=g[0]["healthy_cycles"], false_alarms=100 * np.mean([x["false_alarms"] for x in g]), caught=avg("caught"), auroc=avg("auroc")))
     return pd.DataFrame(rows), runs
 
 
@@ -70,11 +69,11 @@ if __name__ == "__main__":
         print(f"\n{share:.1%} of training cycles. Version chosen per held-out group:", pd.Series(chosen).value_counts().to_dict())
         print(accuracy_table(share).round(1).to_string(index=False))
         print("per seed:", (t["held_out"] == t["true_joint"]).groupby(t["seed"]).mean().round(3).tolist())
-        print("gain over largest-error rule:", np.round(interval(t, "held_out", "largest_error"), 1), " over first version:", np.round(interval(t, "held_out", "first"), 1))
+        print("gain over largest-error rule:", np.round(interval(t, "held_out", "largest_error"), 1))
         for name, g in (("weight", w), ("all", t)):
             b = with_base_area(g); print(f"joints 1+2 as one place, {name}: ours", np.round(interval(b, "held_out"), 1), "simple rule", np.round(interval(b, "largest_error"), 1))
         for name, g in (("joints 1-2", w[w["true_joint"] < 3]), ("joints 3-6", w[w["true_joint"] > 2])):
             print("weight,", name, np.round([100 * (g[m] == g["true_joint"]).mean() for m in ("largest_error", "held_out")], 1))
         print(pd.crosstab(w["true_joint"], w["held_out"]))
     print(alarms()[0].round(1).to_string(index=False)); print(alarms(0.125)[0].round(1).to_string(index=False))
-    for d in detection(): print(d["run"], d["training_cycles"], "AUROC", round(100 * d["mean_auroc"], 1), "false alarms", round(100 * d["false_alarm_rate"], 1), "healthy cycles blamed on a weight at joint 1..6:", d["healthy_blame"])
+    for d in detection(): print(d["run"], d["training_cycles"], "AUROC", round(100 * d["mean_auroc"], 1), "healthy cycles blamed on a weight at joint 1..6:", d["healthy_blame"])

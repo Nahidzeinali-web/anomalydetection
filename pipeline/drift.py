@@ -27,24 +27,23 @@ def fault_halves(cycles):
     dev = np.sort(dev); return dev, np.setdiff1d(np.flatnonzero(cycles["category"] != NORMAL), dev)
 
 
-def compare(run, share, seed):
-    """Old and new alarm on the development and final groups."""
+def alarm_results(run, share, seed):
+    """The alarm on the development and final groups."""
     signals, row_cycle, cycles = load(); pred, used = predictions(run, share, seed)
     error = np.c_[signals["sensor"], signals["motor"]].astype(float) - pred
     count = np.bincount(row_cycle); start = np.r_[0, np.cumsum(count)[:-1]]
     mean = lambda x: np.add.reduceat(x, start) / count[:, None]
     growth = lambda m: ((m - m[used].mean(0)) / m[used].std(0))
-    offset = mean(error); shape = growth(mean(np.abs(error - offset[row_cycle]))).mean(1); before = growth(mean(np.abs(error))).mean(1)
-    limit = lambda s: np.quantile(s[used], 0.99)       # 99% of normal training cycles stay below it
-    alarms = {"old": before > limit(before), "new": (shape > limit(shape)) | (np.abs(growth(offset)).max(1) > OFFSET_LIMIT)}
+    offset = mean(error); shape = growth(mean(np.abs(error - offset[row_cycle]))).mean(1)
+    limit = np.quantile(shape[used], 0.99)             # 99% of normal training cycles stay below it
+    alarm = (shape > limit) | (np.abs(growth(offset)).max(1) > OFFSET_LIMIT)
     cat, setting = cycles["category"].to_numpy(), cycles["setting"].to_numpy(); dev, final = fault_halves(cycles); out = {}
     for half, healthy, faulty in (("development", np.flatnonzero(setting == 73), dev), ("final", np.flatnonzero(np.isin(setting, [74, 75, 76])), final)):
-        for name, s in (("old", before), ("new", shape)):
-            by = {FAULTS[c]: faulty[cat[faulty] == c] for c in FAULTS}
-            out[f"{half}_{name}"] = dict(
-                healthy_cycles=len(healthy), false_alarms=float(alarms[name][healthy].mean()),
-                caught={k: float(alarms[name][i].mean()) for k, i in by.items()},
-                auroc={k: float(roc_auc_score(np.r_[np.zeros(len(healthy)), np.ones(len(i))], np.r_[s[healthy], s[i]])) for k, i in by.items()})
+        by = {FAULTS[c]: faulty[cat[faulty] == c] for c in FAULTS}
+        out[half] = dict(
+            healthy_cycles=len(healthy), false_alarms=float(alarm[healthy].mean()),
+            caught={k: float(alarm[i].mean()) for k, i in by.items()},
+            auroc={k: float(roc_auc_score(np.r_[np.zeros(len(healthy)), np.ones(len(i))], np.r_[shape[healthy], shape[i]])) for k, i in by.items()})
     sd = offset[used].std(0)[3]                        # for the drift chart: joint 4 torque sensor, healthy cycles
     healthy = np.flatnonzero(cat == NORMAL)
     out["joint4_offset"] = [[int(c), int(setting[c]), round(float((offset[c, 3] - offset[used, 3].mean()) / sd), 3)] for c in healthy]

@@ -36,20 +36,5 @@
   "Motor commutation": 0.994314982167279,
   "Wobbling platform": 0.9831000451525511
  },
- "mean_auroc": 0.9203815488068892,
- "false_alarm_rate": 0.16945107398568018,
- "detected": {
-  "Friction": 0.875,
-  "Added weight": 0.9358974358974359,
-  "Collision: foam": 0.6111111111111112,
-  "Collision: cable": 0.6041666666666666,
-  "Collision: carton": 0.5,
-  "Missed can": 1.0,
-  "Lost can": 0.9054054054054054,
-  "Can weight": 0.825,
-  "Entangled cable": 1.0,
-  "Wrong grip position": 0.8333333333333334,
-  "Motor commutation": 1.0,
-  "Wobbling platform": 1.0
- }
+ "mean_auroc": 0.9203815488068892
 }
