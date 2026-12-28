@@ -40,6 +40,7 @@ git clone https://github.com/vorausrobotik/voraus-ad-dataset published_detector
 pip install "FrEIA @ git+https://github.com/VLL-HD/FrEIA@14484f1f875d5c4fedb9c4ff9d7eaa3f276bf150" pydantic
 python published_detector.py 177 178 179
 python experiments.py
+python collision_rule.py
 python changing_movement.py
 python final_tables.py
 python alarm_compare.py
@@ -50,6 +51,7 @@ python figures.py
 |---|---|---|---|
 | 9 | `published_detector.py` | Trains MVT-Flow, the published detector, and asks it for the joint | 10 to 15 min per seed |
 | 10 | `experiments.py` | Other methods, the method with parts changed, and weights added on paper | 10 min |
+| 10b | `collision_rule.py` | The collision rule: name the last joint that reacts | 1 min |
 | 11 | `changing_movement.py` | Better torque predictors for changing movements (needs the Mitsubishi data) | 15 min |
 | 12 | `final_tables.py`, `alarm_compare.py` | All final numbers, saved as `results/final_*` | 1 min |
 | 13 | `figures.py` | The figures | 1 min |

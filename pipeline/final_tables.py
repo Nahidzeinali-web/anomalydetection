@@ -8,7 +8,8 @@ from published_detector import joints as published_joints
 from summary import VERSIONS, held_out, interval, with_base_area
 
 METHODS = {"with_labels": "Random forest shown labelled faults (reference)", "no_model": "Distance to the average healthy cycle", "controller_model": "Controller's own torque model", "published": "MVT-Flow, published detector",
-           "largest_error": "Network, largest error (simple rule)", "pca": "PCA, largest residual", "held_out": "Proposed method"}
+           "largest_error": "Network, largest error (simple rule)", "pca": "PCA, largest residual", "last_joint": "Last joint that reacts, limit from healthy cycles", "last_joint_tuned": "Last joint that reacts, limit tuned on other faults",
+           "told_weight": "Last joint that reacts, told if it is a weight (reference)", "held_out": "Proposed method"}
 PARTS = {"physics": "Full method (final version)", "no_geometry": "Without the arm geometry", "no_covariance": "Without correlations between errors", "no_ripple": "Without the motor ripple",
          "arm_20_longer": "Arm lengths 20% too long", "arm_20_shorter": "Arm lengths 20% too short", "recent_healthy": "With later healthy cycles added", "motor_signals_only": "Motor signals only (no torque sensors)"}
 
@@ -16,7 +17,7 @@ PARTS = {"physics": "Full method (final version)", "no_geometry": "Without the a
 def everything():
     """One row per faulty cycle and seed, one column per method."""
     t = pd.concat([pd.read_csv(RESULTS / f"ablation_full_seed{s}.csv") for s in range(3)], ignore_index=True); t, chosen = held_out(t=t)
-    t = t.merge(pd.read_csv(RESULTS / "baselines.csv")[["cycle", "no_model", "controller_model", "pca"]], on="cycle"); _, _, cycles = load(); aurocs = []
+    t = t.merge(pd.read_csv(RESULTS / "baselines.csv")[["cycle", "no_model", "controller_model", "pca"]], on="cycle"); t = t.merge(pd.read_csv(RESULTS / "collision_rule.csv")[["seed", "cycle", "last_joint", "last_joint_tuned", "told_weight"]], on=["seed", "cycle"], validate="1:1"); _, _, cycles = load(); aurocs = []
     order = np.r_[np.flatnonzero(cycles["train"]), np.flatnonzero(~cycles["train"])]                 # the published loader puts training cycles first
     names = {v: k for k, v in enumerate("AXIS_FRICTION AXIS_WEIGHT COLLISION_FOAM COLLISION_CABLE COLLISION_CARTON MISS_CAN LOSE_CAN CAN_WEIGHT ENTANGLED INVALID_POSITION MOTOR_COMMUTATION WOBBLING_STATION NORMAL_OPERATION".split())}
     for seed, own in enumerate((177, 178, 179)):

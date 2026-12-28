@@ -1,4 +1,4 @@
-"""Step 13: the figures.   python figures.py     -> results/fig_*.png"""
+"""Step 13: the figures of the thesis report.   python figures.py     -> results/fig_*.png"""
 import json
 import matplotlib
 matplotlib.use("Agg")
@@ -25,7 +25,7 @@ def example():
 
 
 def methods():
-    t = pd.read_csv(RESULTS / "final_methods.csv").sort_values("all"); fig, ax = plt.subplots(figsize=(6.2, 2.7)); y = np.arange(len(t))
+    t = pd.read_csv(RESULTS / "final_methods.csv").sort_values("all"); fig, ax = plt.subplots(figsize=(6.2, 3.5)); y = np.arange(len(t))
     ax.barh(y, t["all"], 0.6, color=[BLUE if m == METHODS["held_out"] else GREY for m in t["method"]])
     ax.errorbar(t["all"], y, xerr=[t["all"] - t["low"], t["high"] - t["all"]], fmt="none", ecolor=SOFT, elinewidth=1, capsize=2.5)
     for i, (v, h) in enumerate(zip(t["all"], t["high"])): ax.text(h + 1.5, i, f"{v:.0f}%", va="center")

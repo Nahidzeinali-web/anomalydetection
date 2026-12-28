@@ -30,7 +30,7 @@ The method was designed on this dataset. See the notebook for confidence interva
 
 ### Against other methods
 
-All learned from the same 948 healthy cycles. MVT-Flow is the published detector, trained here with its authors' code.
+All learned from the same 948 healthy cycles, except where a limit was tuned on other faults. MVT-Flow is the published detector, trained here with its authors' code.
 
 | Method | Correct joint |
 |---|---|
@@ -40,6 +40,10 @@ All learned from the same 948 healthy cycles. MVT-Flow is the published detector
 | Controller's own torque model | 53% |
 | Distance to the average healthy cycle | 46% |
 | MVT-Flow, asked for a joint | 45% |
+| Collision rule: last joint that reacts | 38% (56% with a tuned limit) |
+| *Reference: collision rule that is told which faults are weights* | *75%* |
+
+The last row matters. The added weights appear to sit just before their joint, so a simple rule that knows this does much better. Our method is not told the kind of fault and is still 9 points ahead (95% interval 2 to 18). We added that row after seeing the plain rule fail.
 
 MVT-Flow is the better *detector* (93.8% AUROC against 92.1%). Using it as the alarm and our method for the joint looks promising: 8% false alarms, and the right joint after 93% of the alarms on faults with a known joint. We tried that after seeing the other results, so it needs a fresh test.
 
