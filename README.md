@@ -13,18 +13,20 @@ This project learns from **healthy cycles only**, then detects faults and names 
 
 Charts are already saved inside the notebooks.
 
-## First results: naming the right joint
+## Results: naming the right joint
 
 | Fault | Blame the biggest error | Physics-based method |
 |---|---|---|
-| Added weight | 5% | **77%** |
-| Friction | 86% | 87% |
-| Motor commutation | **100%** | 88% |
-| All three | 58% | **83%** |
+| Added weight | 6% | **74%** |
+| Friction | 84% | 88% |
+| Motor commutation | **100%** | 98% |
+| All three | 57% | **84%** |
 
-Guessing gives about 17%. These are early results from one robot and one task, on faulty cycles held back until the method was fixed.
-Those cycles share fault settings with the ones used during development.
-See the notebook for confidence intervals and limits.
+Guessing gives about 17%. The scores cover all 389 faulty cycles with a known joint. Each fault group is scored by the version of the method that did best on the *other* groups.
+
+**Known limit:** weight on joint 1 cannot be told apart from weight on joint 2, because sensor drift hides the tiny difference. On joints 3 to 6, added weight is located correctly 95% of the time.
+
+These results come from one robot and one task, and the method was designed on this dataset. See the notebook for confidence intervals and limits.
 
 ## Main weakness: false alarms
 

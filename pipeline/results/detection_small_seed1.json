@@ -1,5 +1,23 @@
 {
  "run": "small_seed1",
+ "healthy_blame": {
+  "later": [
+   308,
+   9,
+   2,
+   0,
+   0,
+   0
+  ],
+  "between": [
+   38,
+   62,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
  "share": 0.125,
  "seed": 1,
  "training_cycles": 118,

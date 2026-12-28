@@ -20,7 +20,7 @@ It takes about 5 minutes on a recent Mac. Finished steps are skipped; to redo ev
 | 3 | `model.py` | Trains networks that predict each joint's torque from the commanded motion |
 | 4 | `localize.py` | Matches the prediction errors to the physics of each possible fault |
 | 5 | `drift.py` | Raises the alarm while ignoring slow sensor drift |
-| 6 | `evaluate.py` | Scores detection and joint accuracy for each run |
-| 7 | `summary.py` | Combines the runs, with 95% confidence intervals |
+| 6 | `evaluate.py` | Scores detection and joint accuracy for each run, for every version of the method that was compared |
+| 7 | `summary.py` | Combines the runs, with 95% confidence intervals. Each fault group is scored by the version chosen on the other groups |
 
 Data: voraus-AD (Brockmann et al., 2024), CC BY-NC-SA 4.0, non-commercial use.

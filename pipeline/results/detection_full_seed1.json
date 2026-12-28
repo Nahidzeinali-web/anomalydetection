@@ -1,5 +1,23 @@
 {
  "run": "full_seed1",
+ "healthy_blame": {
+  "later": [
+   310,
+   7,
+   2,
+   0,
+   0,
+   0
+  ],
+  "between": [
+   24,
+   76,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
  "share": 1.0,
  "seed": 1,
  "training_cycles": 948,
