@@ -15,28 +15,22 @@ Charts are already saved inside the notebooks.
 
 ## How it works
 
-![Workflow: learn healthy movement, compare a new cycle, raise the alarm, see that the biggest error points to the wrong joint, compare each joint with physics, name the joint](pipeline/results/fig_workflow.png)
-
-In short: a robot arm is like your own arm. If someone hangs a bag on your wrist, you feel it most in your shoulder. The robot has the same problem: in this example, the weight at joint 5 shows up most at joint 2. So the method does not ask "where is the biggest error?" but "a fault at which joint would cause exactly these errors?"
-
-The picture shows an easy case. Small weights and weights near the base are harder, as the results below show.
-
-### The whole project on one map
-
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 420, "rankSpacing": 30}}}%%
 flowchart TD
-    A["Robot recordings<br/>2,122 cycles"] --> B["948 healthy cycles<br/>used for learning"]
-    A --> C["1,174 other cycles<br/>never used for training"]
-    B --> D["Network learns<br/>the normal torque"]
-    D --> E["Error =<br/>measured minus predicted"]
-    C --> E
-    E --> F["Alarm:<br/>is something wrong?"]
-    E --> G["Physics:<br/>which joint explains it?"]
-    F --> H["Test 1: does it<br/>catch the faults?"]
-    G --> I["Test 2: is the joint right?<br/>84%, simple rule 57%"]
-    I --> J["Compared with<br/>other methods"]
-    I --> K["Repeated on two other robots:<br/>works for fixed movements,<br/>unreliable for changing ones"]
+    A["<b>1. Record the robot</b><br/>It repeats the same job: 2,122 cycles"] --> B["<b>2. Learn what is normal</b><br/>A network studies 948 healthy cycles and<br/>learns the torque each joint should need"]
+    B --> C["<b>3. Check a new cycle</b><br/>Error = measured torque minus predicted torque"]
+    C --> D{"<b>4. Is the error<br/>unusually big?</b>"}
+    D -- No --> E["Robot looks healthy"]
+    D -- Yes --> F["<b>5. Ask physics</b><br/>A fault at which joint would<br/>cause exactly these errors?"]
+    F --> G["<b>6. Name the joint</b><br/>For example: check joint 5"]
+    G --> H["<b>7. Compare with the true joint</b><br/>Correct in 84% of 389 faulty cycles<br/>(blaming the biggest error: 57%)"]
+    H --> I["<b>8. Try two other robots</b><br/>Works when the movement is fixed,<br/>unreliable when it changes"]
 ```
+
+**Why step 5 is needed:** if someone hangs a bag on your wrist, you feel it most in your shoulder. A robot is the same: a weight at joint 5 can show up most at joint 2. So the biggest error often points to the wrong joint.
+
+In the 84% test, step 5 is scored on all 389 cycles, whether or not the alarm in step 4 went off.
 
 ## Results: naming the right joint
 

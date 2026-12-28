@@ -3,12 +3,6 @@
 A pipeline that learns from healthy robot cycles only, detects faults, and names the faulty joint.
 Start with **Results.ipynb**: the results are already inside, so nothing needs to be run.
 
-## How it works
-
-![Workflow: learn healthy movement, compare a new cycle, raise the alarm, see that the biggest error points to the wrong joint, compare each joint with physics, name the joint](results/fig_workflow.png)
-
-In short: a robot arm is like your own arm. If someone hangs a bag on your wrist, you feel it most in your shoulder. The robot has the same problem: in this example, the weight at joint 5 shows up most at joint 2. So the method does not ask "where is the biggest error?" but "a fault at which joint would cause exactly these errors?"
-
 ## Run it again
 
 ```
@@ -51,7 +45,6 @@ python changing_movement.py
 python final_tables.py
 python alarm_compare.py
 python figures.py
-python workflow.py
 ```
 
 | Step | File | What it does | Time |
@@ -62,7 +55,6 @@ python workflow.py
 | 11 | `changing_movement.py` | Better torque predictors for changing movements (needs the Mitsubishi data) | 15 min |
 | 12 | `final_tables.py`, `alarm_compare.py` | All final numbers, saved as `results/final_*` | 1 min |
 | 13 | `figures.py` | The figures | 1 min |
-| 14 | `workflow.py` | The workflow picture above, drawn from one real faulty cycle | 1 s |
 
 ## Data
 
